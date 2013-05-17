@@ -1,12 +1,10 @@
-Plugin tutorial for Muikku, part 1: stateless widget
-====================================================
+# Plugin tutorial for Muikku, part 1: stateless widget
 
 This is a step-by step tutorial that describes writing a simple
 plugin for Muikku. The plugin used as an example is a simple fish
 with some deep insights on life.
 
-Step 1: Controller
-------------------
+## Step 1: Controller
 
 Let's start with the heart of the plugin: the controller.  The
 controller hosts a list of aphorisms and provides access to them.
@@ -65,8 +63,7 @@ Simple methods to access the aphorisms.
 
 The list of the aphorisms. Read-only!
 
-Step 2: Backing Bean
---------------------
+## Step 2: Backing Bean
 
 Backing bean is the "code-behind" for the widget. It contains the
 widget state (if necessary) and exposes the widget's properties to the
