@@ -1,3 +1,3 @@
 Welcome to the muikku wiki!
 
-[Plugin Tutorial](PluginTutorial)
+[Plugin Tutorial](wiki/PluginTutorial)
