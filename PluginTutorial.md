@@ -1,4 +1,4 @@
-# Plugin tutorial for Muikku, part 1: stateless widget
+Plugin tutorial for Muikku, part 1: stateless widget
 
 This is a step-by step tutorial that describes writing a simple
 plugin for Muikku. The plugin used as an example is a simple fish
@@ -103,3 +103,5 @@ assigned to the fishWidgetController variable.
 This is an aphorism dispenser: it gets a random aphorism from the
 controller and passes it on. Note that it is a property getter, so
 views can access it with `fishWidgetBackingBean.text`.
+
+## Step 3: 
