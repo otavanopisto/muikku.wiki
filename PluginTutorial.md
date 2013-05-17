@@ -1,45 +1,46 @@
-Plugin tutorial for Muikku
-==========================
+Plugin tutorial for Muikku, part 1: stateless widget
+====================================================
 
 This is a step-by step tutorial that describes writing a simple
 plugin for Muikku. The plugin used as an example is a simple fish
 with some deep insights on life.
 
-Plugin organization
--------------------
+Step 1: Controller
+------------------
 
-In Muikku, plugins are bundled in plugin libraries. Each library is
-packaged as a `.jar` file. Other than that, plugins are independent;
-any plugin can introduce any number of JPA Entities, DAOs,
-controllers, views and REST services. The views can be widgets as well
-as pages, and co-exist with other views in a single page.
+Let's start with the heart of the plugin: the controller.  The
+controller hosts a list of aphorisms and provides access to them.
+Controllers are stateless services, the state is held elsewhere.
 
-Controller
-----------
-
-Our controller does very little: it only exposes a single method
-that returns a random string from a collection of strings.
+*file: `FishWidgetController.java`*
 
     package fi.muikku.plugins.fish;
-    
-    import javax.ejb.Stateful;
-    import javax.enterprise.inject.Model;
-    
-Muikku is CDI-based, so you don't need to worry too much about dependencies.
-    
-    @Model
-    @Stateful
+
+    import javax.ejb.Stateless;
+    import javax.enterprise.context.Dependent;
+
+    @Stateless
+    @Dependent
     public class FishWidgetController {
-    
-All controllers you plan to access from your views need to be `@Named`.
-`@Model` implements `@Named`, so `FishWidgetController` is accessible.
-      
-      public String getText(Long widgetId) {
-        int index = Double.valueOf(Math.round(Math.random() * (texts.length - 1))).intValue();
+
+`@Dependent` means that the controller object exists only to serve one
+client, and has the same lifetime as the client - the client owns the
+controller.
+
+`@Stateless` means that the controller has no state of its own. No
+changes you make to instance variables are permanent.
+
+      public String getText(int index) {
         return texts[index];
       }
       
-      private String[] texts = {
+      public int getCount() {
+        return texts.length;
+      }
+
+Simple methods to access the aphorisms.
+
+      private static final String[] texts = {
         "Pilkkiin en tartu enää!",
         "Vastarannan kiiski?",
         "Kuin kala verkossa",
@@ -62,4 +63,46 @@ All controllers you plan to access from your views need to be `@Named`.
       };
     }
 
- The rest of the controller is standard Java.
+The list of the aphorisms. Read-only!
+
+Step 2: Backing Bean
+--------------------
+
+Backing bean is the "code-behind" for the widget. It contains the
+widget state (if necessary) and exposes the widget's properties to the
+views. Our widget is stateless: it produces a random aphorism every
+time. The only thing the bean has to do is expose a `text` property
+which contains the random aphorism.
+
+*file: `FishWidgetBackingBean.java`*
+
+    package fi.muikku.plugins.fish;
+
+    import javax.enterprise.context.RequestScoped;
+    import javax.inject.Inject;
+    import javax.inject.Named;
+    import java.util.Random;
+
+    @Named
+    @RequestScoped
+    public class FishWidgetBackingBean {
+
+The backing bean is `@Named`. That means that it can be accessed from
+views by its class name. `@RequestScoped` controls the bean's
+lifetime: a new bean is created on every HTTP request.
+
+      @Inject
+      private FishWidgetController fishWidgetController;
+
+The controller we wrote in step 1 is automatically created and
+assigned to the fishWidgetController variable.
+
+      public String getText() {
+        int index = new Random().nextInt(fishWidgetController.getCount());
+        return fishWidgetController.getText(index);
+      }
+    }
+
+This is an aphorism dispenser: it gets a random aphorism from the
+controller and passes it on. Note that it is a property getter, so
+views can access it with `fishWidgetBackingBean.text`.
