@@ -1,4 +1,6 @@
-Plugin tutorial for Muikku, part 1: stateless widget
+
+
+<h1>Plugin tutorial for Muikku, part 1: stateless widget</h1>
 
 This is a step-by step tutorial that describes writing a simple
 plugin for Muikku. The plugin used as an example is a simple fish
