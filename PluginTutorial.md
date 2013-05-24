@@ -1,14 +1,25 @@
-# Plugin tutorial for Muikku, part 1: stateless widget
+[Back to home](Home)
+
+## Plugin tutorial for Muikku, part 1: stateless widget
 
 This is a step-by step tutorial that describes writing a simple
 plugin for Muikku. The plugin used as an example is a simple fish
 with some deep insights on life.
 
-## Step 0: Setting up a plugin library project
+The code in this tutorial is located in `example-plugin-1` project.
 
-**TODO**
+### Step 0: Setting up a plugin library project
 
-## Step 1: Controller
+Create a new Maven project:
+
+![New Maven project](NewMavenProject.png)
+
+Configure the `pom.xml` file as you like. Remember to add `plugin` as
+a dependency:
+
+![Maven dependencies](MavenDependencies.png)
+
+### Step 1: Controller
 
 Let's start with the heart of the plugin: the controller.  The
 controller hosts a list of aphorisms and provides access to them.
@@ -61,13 +72,12 @@ Simple methods to access the aphorisms.
         "Hauki on kala",
         "Syökää kanaa, syökää kanaa!",
         "Ajattelen, siis olen!",
-        "Parsa!"
       };
     }
 
 The list of the aphorisms. Read-only!
 
-## Step 2: Backing Bean
+### Step 2: Backing Bean
 
 Backing bean is the "code-behind" for the widget. It contains the
 widget state (if necessary) and exposes the widget's properties to the
@@ -108,7 +118,7 @@ This is an aphorism dispenser: it gets a random aphorism from the
 controller and passes it on. Note that it is a property getter, so
 views can access it with `fishWidgetBackingBean.text`.
 
-## Step 3: View
+### Step 3: View
 
 The view is implemented as a JSF facelet composition, stored in a
 XHTML file. The file is saved under `META-INF/resources/widgets`.
@@ -127,25 +137,69 @@ The first line declares the file as XML, and the rest
 define the root element and the XML namespaces used
 by the view.
 
+        <h:outputStylesheet name="css/fish.css"/>
+
+This line includes our CSS stylesheet in the resulting page's header
+
         <div class="widget fishWidget">
-          <div class="fishText">
+          <span class="fishImage"></span>
+          <span class="fishNotch"></span><span class="fishText">
 
 Familiar HTML div elements.
 
-            #{fishWidgetBackingBean.text}
+        #{fishWidgetBackingBean.text}
 
 This is a piece of EL (Expression Language). It retrieves the `text`
 property of the bean `@Named` `fishWidgetBackingBean`.
-
-          </div>
-          <div class="fishImage"></div>
+    
+          </span>
         </div>
-
     </ui:composition>
 
-The fish image is yet to be implemented.
+Now, the styles:
 
-## Step 4: Plugin descriptor
+*file: `fish.css`*
+
+    @CHARSET "UTF-8";
+    
+    .fishWidget {
+        text-align: left;
+    }
+    
+    .fishImage {
+        display: inline-block;
+        width: 44px;
+        height: 32px;
+        background-image: url(#{resource['gfx/fish.png']});
+        
+Use EL here to retrieve the correct URL for the fish image, regardless
+of the plugin implementation.
+        
+        vertical-align: bottom;
+    }
+    
+    .fishText {
+        color: black;
+        vertical-align: bottom;
+        background-color: white;
+        border-radius: 5px;
+        padding: 5px;
+        margin-left: -1px;
+        z-index: 1000;
+    }
+    
+    .fishNotch {
+        display: inline-block;
+        width: 0; 
+        height: 0; 
+        border-top: 8px solid transparent;
+        border-bottom: 8px solid transparent; 
+        border-right: 8px solid white;
+        margin-right: -1px; 
+        z-index: -1000;
+    }
+
+### Step 4: Plugin descriptor
 
 The plugin itself is now complete, but it still needs to be glued to
 the Muikku core. The gluing is done with a plugin descriptor. The
@@ -245,7 +299,7 @@ only if the user wishes so.
 The classes used by the plugin need to be exposed to Muikku core. The
 `getBeans` method lists the beans that are used by the plugin.
 
-## Step 5: Plugin library descriptor
+### Step 5: Plugin library descriptor
 
 Now the plugin is ready, but plugins are deployed in libraries, not
 individually. To finish your plugin library, create a plugin library
