@@ -1,5 +1,6 @@
-[Back to home](wiki/Home)
-[Part 2](wiki/PluginTutorial2)
+[Back to home](Home)
+
+[Part 2](PluginTutorial2)
 
 ## Plugin tutorial for Muikku, part 1: stateless widget
 

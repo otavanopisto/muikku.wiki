@@ -1,5 +1,6 @@
-[Back to home](wiki/Home)
-[Part 1](wiki/PluginTutorial)
+[Back to home](Home)
+
+[Part 1](PluginTutorial)
 
 ## Plugin tutorial for Muikku, part 2: stateful widget, database-driven widget
 
