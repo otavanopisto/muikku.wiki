@@ -1,4 +1,5 @@
-[Back to home](Home)
+[Back to home](wiki/Home)
+[Part 2](wiki/PluginTutorial2)
 
 ## Plugin tutorial for Muikku, part 1: stateless widget
 
@@ -230,7 +231,7 @@ initialization.
 
 The plugin is created when the application starts, so it is
 `@ApplicationScoped`. It also has instance variables that could be
-modified, so it's `@Stateful`.
+modified, so it is `@Stateful`.
 
       private static final String FISH_WIDGET_LOCATION = WidgetLocations.ENVIRONMENT_HEADER;
       private static final String FISH_WIDGET_NAME = "fish";
