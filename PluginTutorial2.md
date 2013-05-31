@@ -15,7 +15,7 @@ This time, we'll make two plugins based on the plugin made in part 1:
  - A stateful fish that never repeats a quote two times in a row
  - A database-driven fish that has configurable quotes
  
-### Step 1: Stateful fish
+### Step 1: Stateful fish refactoring
  
 Let's start with a little renaming. Rename the classes and source files:
 
@@ -27,7 +27,49 @@ Use the Eclipse refactoring tool to also update the class references:
 
  ![Refactor Rename](RefactorRename.png)
  
-The only changes need to be made to the backing bean.
+We also need to update the file references and names:
+
+*file: `statefulfish.xhtml`*
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <ui:composition xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html">
+        
+        <h:outputStylesheet name="css/fish.css"/>
+        
+        <div class="widget fishWidget">
+          <span class="fishImage"></span>
+          <span class="fishNotch"></span><span class="fishText">
+            #{statefulFishWidgetBackingBean.text}
+          </span>
+        </div>
+    </ui:composition>
+
+
+*file: `StatefulFishPluginDescriptor.java`*
+
+    ...
+    @ApplicationScoped
+    @Stateful
+    public class StatefulFishPluginDescriptor implements PluginDescriptor {
+    
+      private static final String FISH_WIDGET_LOCATION = "environment.header.left";
+      private static final String FISH_WIDGET_NAME = "statefulfish";
+    
+      @Inject
+      private WidgetController widgetController;
+    
+      @Override
+      public String getName() {
+        return "statefulfish";
+      }
+    ...
+ 
+### Step 2: Stateful fish functionality
+ 
+The only functionality changes need to be made to the backing bean.
 
  *file: `StatefulFishWidgetBackingBean.java`*
  
@@ -51,8 +93,14 @@ This introduces state to the bean: it can contain instance variables
 that are persisted between requests. Session scope means that the
 only one instance exists for each session: the instance is created
 on first page load, and destroyed when the user closes the browser.
+
+When a bean's scope is wider than `@RequestScoped`, it is serialized
+between uses, so it must be `Serializable`. If a class is `Serializable`,
+its instance variables must be `Serializable`, too. We need to add
+`implements Serializable` also to the class definition of
+`StatefulFishWidgetController`.
     
-    public class StatefulFishWidgetBackingBean {
+    public class StatefulFishWidgetBackingBean implements Serializable {
       @Inject
       private StatefulFishWidgetController fishWidgetController;
       
@@ -76,5 +124,67 @@ is displayed two times in a row.
       
     }
     
- 
- 
+### Step 3: Localized fish refactoring
+
+Copy the old fish widget made in tutorial 1, and rename the classes
+as in step 1. Use *Localized* instead of *Stateless*. 
+
+### Step 4: Localized fish setup
+
+Muikku is localized, so users can change the language they want to use.
+Localizing plugins is recommended but not required.
+
+Let's start by replacing the aphorisms with easily localizable
+identifiers. The identifiers must be unique across the whole system.
+    
+*file: `LocalizedFishWidgetController.java`*
+
+
+      ...
+       private static final String[] texts = {
+         "plugin.fish.message_01",
+         "plugin.fish.message_02",
+         "plugin.fish.message_03",
+         "plugin.fish.message_04",
+         "plugin.fish.message_05",
+         "plugin.fish.message_06",
+         "plugin.fish.message_07",
+         "plugin.fish.message_08",
+         "plugin.fish.message_09",
+         "plugin.fish.message_10",
+         "plugin.fish.message_11",
+         "plugin.fish.message_12",
+         "plugin.fish.message_13",
+         "plugin.fish.message_14",
+         "plugin.fish.message_15",
+         "plugin.fish.message_16",
+         "plugin.fish.message_17",
+         "plugin.fish.message_18",
+       };
+     ...
+     
+Now, we need to make property files that map the identifiers to
+aphorisms. Make one property file for each locale:
+
+*file: `LocalizedFishPluginMessages_en.properties`*
+
+    plugin.fish.message_01 = Ship it.
+    plugin.fish.message_02 = Tagline, you're it!
+    plugin.fish.message_03 = With your bare hands?!?
+    plugin.fish.message_04 = Friction is a drag.
+    plugin.fish.message_05 = Madness takes its toll.
+    plugin.fish.message_06 = All's well that ends.
+    plugin.fish.message_07 = Victory uber allies!
+    plugin.fish.message_08 = Try again.
+    plugin.fish.message_09 = Did I SELL OUT yet??
+    plugin.fish.message_10 = No guts, no glory.
+    plugin.fish.message_11 = Save the bales!
+    plugin.fish.message_12 = Better dead than mellow.
+    plugin.fish.message_13 = 42
+    plugin.fish.message_14 = Ignore previous fortune.
+    plugin.fish.message_15 = Generic Fortune.
+    plugin.fish.message_16 = This fortune is false.
+    plugin.fish.message_17 = Dyslexics have more fnu.
+    plugin.fish.message_18 = I represent a sardine!! 
+
+
