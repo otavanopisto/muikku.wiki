@@ -27,7 +27,7 @@ Let's start with the heart of the plugin: the controller.  The
 controller hosts a list of aphorisms and provides access to them.
 Controllers are stateless services, the state is held elsewhere.
 
-*file: `FishWidgetController.java`*
+*file: `src/java/fi/muikku/plugins/fish/FishWidgetController.java`*
 
     package fi.muikku.plugins.fish;
 
@@ -87,7 +87,7 @@ views. Our widget is stateless: it produces a random aphorism every
 time. The only thing the bean has to do is expose a `text` property
 which contains the random aphorism.
 
-*file: `FishWidgetBackingBean.java`*
+*file: `src/java/fi/muikku/plugins/fish/FishWidgetBackingBean.java`*
 
     package fi.muikku.plugins.fish;
 
@@ -127,7 +127,7 @@ XHTML file. The file is saved under `META-INF/resources/widgets`.
 The contents of the composition are inserted into the page, in the
 appropriate location.
 
-*file: `fish.xhtml`*
+*file: `src/resources/META-INF/resources/widgets/fish.xhtml`*
 
     <?xml version="1.0" encoding="UTF-8"?>
     <ui:composition xmlns="http://www.w3.org/1999/xhtml"
@@ -207,6 +207,8 @@ The plugin itself is now complete, but it still needs to be glued to
 the Muikku core. The gluing is done with a plugin descriptor. The
 descriptor lists the classes used by the plugin, and performs
 initialization.
+
+*file: `src/java/fi/muikku/plugins/fish/FishPluginDescriptor.java`*
 
     package fi.muikku.plugins.fish;
 
@@ -306,6 +308,8 @@ The classes used by the plugin need to be exposed to Muikku core. The
 Now the plugin is ready, but plugins are deployed in libraries, not
 individually. To finish your plugin library, create a plugin library
 descriptor:
+
+*file: `src/java/fi/muikku/plugins/FishPluginLibraryDescriptor.java`*
 
     package fi.muikku.plugins;
 

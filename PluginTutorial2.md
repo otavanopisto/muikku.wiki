@@ -127,9 +127,35 @@ is displayed two times in a row.
 ### Step 3: Localized fish refactoring
 
 Copy the old fish widget made in tutorial 1, and rename the classes
-as in step 1. Use *Localized* instead of *Stateless*. 
+as in step 1.
 
-### Step 4: Localized fish setup
+    FishPluginDescriptor -> LocalizedFishPluginDescriptor
+    FishWidgetBackingBean -> LocalizedFishWidgetBackingBean
+    FishWidgetController -> LocalizedFishWidgetController
+
+We also need to update the file references and names:
+
+*file: `LocalizedFishPluginDescriptor.java`*
+
+    ...
+    @ApplicationScoped
+    @Stateful
+    public class StatefulFishPluginDescriptor implements PluginDescriptor {
+    
+      private static final String FISH_WIDGET_LOCATION = "environment.header.left";
+      private static final String FISH_WIDGET_NAME = "localizedfish";
+    
+      @Inject
+      private WidgetController widgetController;
+    
+      @Override
+      public String getName() {
+        return "statefulfish";
+      }
+    ...
+ 
+
+### Step 4: Localization
 
 Muikku is localized, so users can change the language they want to use.
 Localizing plugins is recommended but not required.
@@ -138,7 +164,6 @@ Let's start by replacing the aphorisms with easily localizable
 identifiers. The identifiers must be unique across the whole system.
     
 *file: `LocalizedFishWidgetController.java`*
-
 
       ...
        private static final String[] texts = {
@@ -174,7 +199,7 @@ aphorisms. Make one property file for each locale:
     plugin.fish.message_04 = Friction is a drag.
     plugin.fish.message_05 = Madness takes its toll.
     plugin.fish.message_06 = All's well that ends.
-    plugin.fish.message_07 = Victory uber allies!
+    plugin.fish.message_07 = I feel ... JUGULAR ...
     plugin.fish.message_08 = Try again.
     plugin.fish.message_09 = Did I SELL OUT yet??
     plugin.fish.message_10 = No guts, no glory.
@@ -187,4 +212,30 @@ aphorisms. Make one property file for each locale:
     plugin.fish.message_17 = Dyslexics have more fnu.
     plugin.fish.message_18 = I represent a sardine!! 
 
+### Step 5: Activating localization
 
+One more step to make the localized messages show up:
+
+*file: `localizedfish.xhtml`*
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <ui:composition xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html">
+        
+        <h:outputStylesheet name="css/fish.css"/>
+        
+        <div class="widget fishWidget">
+          <span class="fishImageLocalized"></span>
+          <span class="fishNotch"></span><span class="fishText">
+      
+No changes.
+      
+        #{i18n.text[localizedFishWidgetBackingBean.text]}
+        
+The i18n.text property contains the localized messages.
+            
+          </span>
+        </div>
+    </ui:composition>
