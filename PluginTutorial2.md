@@ -2,7 +2,7 @@
 
 [Part 1](PluginTutorial)
 
-## Plugin tutorial for Muikku, part 2: stateful widget, database-driven widget
+## Plugin tutorial for Muikku, part 2: stateful widget, localized widget
 
 This is a step-by step tutorial that describes writing a simple
 plugin for Muikku. The plugin used as an example is a simple fish
@@ -13,7 +13,7 @@ The code in this tutorial is located in `example-plugin-2` project.
 This time, we'll make two plugins based on the plugin made in part 1:
 
  - A stateful fish that never repeats a quote two times in a row
- - A database-driven fish that has configurable quotes
+ - A localized fish that has different quotes for English and Finnish
  
 ### Step 1: Stateful fish refactoring
  
