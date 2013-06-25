@@ -1,4 +1,4 @@
-[Go back](Home)
+[Back to home](Home)
 
 ## Compass setup
 
