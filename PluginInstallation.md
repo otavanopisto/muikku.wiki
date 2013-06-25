@@ -29,7 +29,6 @@ system properties:
 *file: `jboss/standalone/configuration/standalone.xml`*
 
     <system-properties>
-        <property name="PyramusWSAllowedIPs" value="127.0.0.1"/>
         <property name="muikku-plugin-libraries" value="../standalone/configuration/muikku-plugin-libraries.properties"/>
         <property name="muikku-plugin-repositories" value="../standalone/configuration/muikku-plugin-repositories.properties"/>
     </system-properties>
