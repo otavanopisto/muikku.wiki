@@ -184,3 +184,43 @@ We need to register the new beans as well as the old ones.
       }
       
 Entities are registered separately.
+
+## Step 4: Convert controller to use database
+
+*file: `src/java/fi/muikku/plugins/fish/DatabaseFishController.java`*
+
+      @Inject
+      private FishMessageDAO fishMessageDAO;
+      
+      public String getText(int index) {
+        try {
+          return fishMessageDAO.listAll(index, 1).get(0).getContent();
+        } catch (IndexOutOfBoundsException ex) {
+          throw new IndexOutOfBoundsException("Fish message index out of bounds.");
+        }
+      }
+      
+We use the DAO to access the database.
+
+Previously, we knew that there was at least one message to choose from.
+Now, the `FishMessages` table can be empty, so handling code must be added to
+`DatabaseFishBackingBean.getText`:
+
+*file: `src/java/fi/muikku/plugins/fish/DatabaseFishBackingBean.java`*
+
+      public String getText() {
+        Long count = fishWidgetController.getCount();
+        if (count == null || count == 0) {
+          return localeController.getText("No messages.");
+        } else if (count > Integer.MAX_VALUE) {
+          return localeController.getText("Too many messages.");
+        } else {
+          int index = new Random().nextInt(count.intValue());
+          return fishWidgetController.getText(index);
+        }
+      }
+
+The fish now cites the aphorisms from the database, but there's
+no administration view yet - you have to add them manually.
+
+---
