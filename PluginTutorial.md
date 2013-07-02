@@ -236,8 +236,9 @@ The plugin is created when the application starts, so it is
 `@ApplicationScoped`. It also has instance variables that could be
 modified, so it is `@Stateful`.
 
-      private static final String FISH_WIDGET_LOCATION = WidgetLocations.ENVIRONMENT_HEADER;
+      private static final String FISH_WIDGET_LOCATION = WidgetLocations.ENVIRONMENT_HEADER_LEFT;
       private static final String FISH_WIDGET_NAME = "fish";
+      private static final int FISH_WIDGET_SIZE = 8;
 
 The `FISH_WIDGET_LOCATION` defines the spot in the UI where the widget
 is to be placed. `WidgetLocations.ENVIRONMENT_HEADER` is a pre-defined
@@ -261,7 +262,7 @@ contain multiple widgets, among other things.
       public void init() {
         Widget widget = widgetController.findWidget(FISH_WIDGET_NAME);
         if (widget == null) {
-          widget = widgetController.createWidget(FISH_WIDGET_NAME, WidgetVisibility.EVERYONE);
+          widget = widgetController.createWidget(FISH_WIDGET_NAME, FISH_WIDGET_SIZE, WidgetVisibility.EVERYONE);
         }
 
 A `Widget` object defines blueprints for the widget: you can use it in

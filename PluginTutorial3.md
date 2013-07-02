@@ -55,7 +55,7 @@ We also need to update the file references and names:
     @Stateful
     public class StatefulFishPluginDescriptor implements PluginDescriptor {
     
-      private static final String FISH_WIDGET_LOCATION = "environment.header.left";
+      private static final String FISH_WIDGET_LOCATION = WidgetLocations.ENVIRONMENT_HEADER_LEFT;
       private static final String FISH_WIDGET_NAME = "databasefish";
     
       @Inject
@@ -220,7 +220,8 @@ Now, the `FishMessages` table can be empty, so handling code must be added to
         }
       }
 
-The fish now cites the aphorisms from the database, but there's
-no administration view yet - you have to add them manually.
+The fish now cites the aphorisms from the database, but you have to add
+them manually, as there's no administration view.
 
 ---
+

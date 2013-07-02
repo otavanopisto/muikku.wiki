@@ -142,7 +142,7 @@ We also need to update the file references and names:
     @Stateful
     public class StatefulFishPluginDescriptor implements PluginDescriptor {
     
-      private static final String FISH_WIDGET_LOCATION = "environment.header.left";
+      private static final String FISH_WIDGET_LOCATION = WidgetLocations.ENVIRONMENT_HEADER_LEFT;
       private static final String FISH_WIDGET_NAME = "localizedfish";
     
       @Inject
