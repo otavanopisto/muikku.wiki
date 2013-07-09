@@ -12,16 +12,14 @@ For example if plugin data is configured in muikku-data.xml -file inside the JBo
 
     <property name="muikku-data" value="../standalone/configuration/muikku-data.xml"/>
 
-**Warning! Configuration file does not (yet) have a schema file so users must take care of the validity by them selfs.**
-
 Configuration file uses following syntax:
 
     <?xml version='1.0' encoding='UTF-8'?>
     <data>
-      <script>
-        <run>[ONCE,ALWAYS]</run>
-        <handler>HANDLER_NAME</handler>
-        <url>url://to/script.file</url>
+      <script
+        run="[ONCE,ALWAYS]"
+        handler="HANDLER_NAME"
+        url="url://to/script.file">
         <parameter name="parameter-name">parameter value</parameter>
       </script>
     </data>  
@@ -39,30 +37,23 @@ Configuration file uses following syntax:
 
 *Note that last script requires hsqldb-plugin to be loaded in order to work*
 
-    <?xml version='1.0' encoding='UTF-8'?>
-    <data>
-      <script>
-        <run>ONCE</run>
-        <handler>MySQL</handler>
-        <url>https://raw.github.com/otavanopisto/muikku/master/muikku-data/test/001_user_groups_mysql.sql</url>
-      </script>
-    
-      <script>
-        <run>ONCE</run>
-        <handler>MySQL</handler>
-        <url>https://raw.github.com/otavanopisto/muikku/master/muikku-data/test/002_user_roles_mysql.sql</url>
-      </script>
-      
-      <script>
-        <run>ONCE</run>
-        <handler>MySQL</handler>
-        <url>https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-local/001_create_users_mysql.sql</url>
-      </script>
-  
-      <script>
-        <run>ALWAYS</run>
-        <handler>HSQLDB</handler>
-        <url>https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-mock/001_mock_users_hsqldb.sql</url>
+    <data xmlns="https://raw.github.com/otavanopisto/muikku/master/muikku-core-plugins/schema/1.0/muikku-data.xsd">
+      <script
+        run="ONCE"
+        handler="MySQL"
+        url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/test/001_user_groups_mysql.sql" />
+      <script
+        run="ONCE"
+        handler="MySQL"
+        url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/test/002_user_roles_mysql.sql" />
+      <script
+        run="ONCE"
+        handler="MySQL"
+        url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-local/001_create_users_mysql.sql" />
+      <script
+        run="ALWAYS"
+        handler="HSQLDB"
+        url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-mock/001_mock_users_hsqldb.sql">
         <parameter name="database">school-data-mock</parameter>
       </script>
     </data>
