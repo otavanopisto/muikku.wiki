@@ -29,7 +29,7 @@ Use the Eclipse refactoring tool to also update the class references:
  
 We also need to update the file references and names:
 
-*file: `statefulfish.xhtml`*
+*file: `src/main/resources/META-INF/resources/widgets/statefulfish.xhtml`*
 
     <?xml version="1.0" encoding="UTF-8"?>
     <ui:composition xmlns="http://www.w3.org/1999/xhtml"
@@ -48,7 +48,7 @@ We also need to update the file references and names:
     </ui:composition>
 
 
-*file: `StatefulFishPluginDescriptor.java`*
+*file: `src/main/java/fi/muikku/plugins/fish/StatefulFishPluginDescriptor.java`*
 
     ...
     @ApplicationScoped
@@ -71,7 +71,7 @@ We also need to update the file references and names:
  
 The only functionality changes need to be made to the backing bean.
 
- *file: `StatefulFishWidgetBackingBean.java`*
+ *file: `src/main/java/fi/muikku/plugins/fish/StatefulFishWidgetBackingBean.java`*
  
     package fi.muikku.plugins.fish;
     
@@ -135,7 +135,7 @@ as in step 1.
 
 We also need to update the file references and names:
 
-*file: `LocalizedFishPluginDescriptor.java`*
+*file: `src/main/java/fi/muikku/plugins/fish/LocalizedFishPluginDescriptor.java`*
 
     ...
     @ApplicationScoped
@@ -163,7 +163,7 @@ Localizing plugins is recommended but not required.
 Let's start by replacing the aphorisms with easily localizable
 identifiers. The identifiers must be unique across the whole system.
     
-*file: `LocalizedFishWidgetController.java`*
+*file: `src/main/java/fi/muikku/plugins/fish/LocalizedFishWidgetController.java`*
 
       ...
        private static final String[] texts = {
@@ -191,7 +191,7 @@ identifiers. The identifiers must be unique across the whole system.
 Now, we need to make property files that map the identifiers to
 aphorisms. Make one property file for each locale:
 
-*file: `LocalizedFishPluginMessages_en.properties`*
+*file: `src/main/java/fi/muikku/plugins/fish/LocalizedFishPluginMessages_en.properties`*
 
     plugin.fish.message_01 = Ship it.
     plugin.fish.message_02 = Tagline, you're it!
@@ -216,7 +216,7 @@ aphorisms. Make one property file for each locale:
 
 One more step to make the localized messages show up:
 
-*file: `localizedfish.xhtml`*
+*file: `src/main/resources/META-INF/resources/widgets/localizedfish.xhtml`*
 
     <?xml version="1.0" encoding="UTF-8"?>
     <ui:composition xmlns="http://www.w3.org/1999/xhtml"
