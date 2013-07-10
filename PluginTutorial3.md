@@ -71,7 +71,7 @@ We also need to update the file references and names:
 
 Our domain model has a single entity class: a fish message.
 
-*file: `src/java/fi/muikku/plugins/fish/model/FishMessage.java`*
+*file: `src/main/java/fi/muikku/plugins/fish/model/FishMessage.java`*
 
     package fi.muikku.plugins.fish.model;
     
@@ -120,7 +120,7 @@ it is handled automatically.
 All data access is encapsulated into data access objects, that
 use JPA to manipulate the database.
 
-*file: `src/java/fi/muikku/plugins/fish/dao/FishMessageDAO.java`* 
+*file: `src/main/java/fi/muikku/plugins/fish/dao/FishMessageDAO.java`* 
 
     package fi.muikku.plugins.fish.dao;
     
@@ -152,7 +152,7 @@ Creation and deletion are not present in the parent class, so we define them.
 
 ## Step 3: Register DAO and entity
 
-*file: `src/java/fi/muikku/plugins/fish/DatabaseFishPluginDescriptor.java`*
+*file: `src/main/java/fi/muikku/plugins/fish/DatabaseFishPluginDescriptor.java`*
 
     public class DatabaseFishPluginDescriptor implements PluginDescriptor,
                                                          PersistencePluginDescriptor {
@@ -187,7 +187,7 @@ Entities are registered separately.
 
 ## Step 4: Convert controller to use database
 
-*file: `src/java/fi/muikku/plugins/fish/DatabaseFishController.java`*
+*file: `src/main/java/fi/muikku/plugins/fish/DatabaseFishWidgetController.java`*
 
       @Inject
       private FishMessageDAO fishMessageDAO;
@@ -206,7 +206,7 @@ Previously, we knew that there was at least one message to choose from.
 Now, the `FishMessages` table can be empty, so handling code must be added to
 `DatabaseFishBackingBean.getText`:
 
-*file: `src/java/fi/muikku/plugins/fish/DatabaseFishBackingBean.java`*
+*file: `src/java/fi/muikku/plugins/fish/DatabaseFishWidgetBackingBean.java`*
 
       public String getText() {
         Long count = fishWidgetController.getCount();
@@ -222,6 +222,107 @@ Now, the `FishMessages` table can be empty, so handling code must be added to
 
 The fish now cites the aphorisms from the database, but you have to add
 them manually, as there's no administration view.
+
+## Step 5: Administration view
+
+To administrate the fish messages, methods for listing, adding and removing need to be added:
+
+*file: `src/main/java/fi/muikku/plugins/fish/DatabaseFishWidgetController.java`*
+
+    public List<FishMessage> getAllMessages() {
+      return Collections.unmodifiableList(fishMessageDAO.listAll());
+    }
+    
+    public void addText(String text) {
+      fishMessageDAO.create(text);
+    }
+    
+    public void removeById(Long id) {
+      fishMessageDAO.delete(fishMessageDAO.findById(id));
+    }
+    
+They are hooked up to the view through backing bean:
+
+*file: `src/main/java/fi/muikku/plugins/fish/DatabaseFishWidgetBackingBean.java`*
+
+      public List<FishMessage> getAllMessages() {
+        return fishWidgetController.getAllMessages();
+      }
+      
+      public void removeById(Long id) {
+        fishWidgetController.removeById(id);
+      }
+      
+      public String getPendingMessage() {
+        return pendingMessage;
+      }
+    
+      public void setPendingMessage(String pendingMessage) {
+        this.pendingMessage = pendingMessage;
+      }
+      
+      public void submitPendingMessage() {
+        fishWidgetController.addText(pendingMessage);
+        pendingMessage = "";
+      }
+    
+      private String pendingMessage = ""; 
+
+The pending message is bound to a view form element.
+
+*file: `src/main/resources/META-INF/resources/settings/fish.xhtml`*
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <ui:composition xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        template="/WEB-INF/templates/plugins.xhtml">
+
+Note the `plugins.xhtml` template, it contains the navigation plugins.
+    
+      <ui:define name="content">
+          
+      <h:outputStylesheet name="css/fishsettings.css"/>
+        <div class="grid_22">  
+        <h:dataTable value="#{databaseFishWidgetBackingBean.allMessages}"
+                     var="msg"
+                     headerClass="grid_6"
+                     columnClasses="grid_6,grid_6,grid_6">
+                     
+          <h:column>
+            <f:facet name="header">#{i18n.text['plugin.fish.id']}</f:facet>
+            #{msg.id}
+          </h:column>
+          <h:column>
+            <f:facet name="header">#{i18n.text['plugin.fish.content']}</f:facet>
+            #{msg.content}
+          </h:column>
+          <h:column>
+            <f:facet name="header"></f:facet>
+            <h:form>
+              <h:commandButton action="#{databaseFishWidgetBackingBean.removeById(msg.id)}" value="#{i18n.text['plugin.fish.remove']}" />
+
+The parameters in EL method calls are a JBoss EL extension.
+
+            </h:form>
+          </h:column>
+        </h:dataTable>
+        <hr class="fishSettingsSeparator" />
+        <h:form>
+          <h:inputText id="messageContent"
+                       value="#{databaseFishWidgetBackingBean.pendingMessage}"
+                       class="grid_6"/>
+                       
+The input field is bound to a property of the backing bean.
+
+          <h:commandButton action="#{databaseFishWidgetBackingBean.submitPendingMessage}"
+                           value="#{i18n.text['plugin.fish.submit']}"
+                           class="grid_3"/>
+        </h:form>
+        </div>
+      </ui:define>
+    </ui:composition>
 
 ---
 
