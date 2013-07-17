@@ -1,6 +1,7 @@
 [Back to home](Home)
 
 [Part 1](PluginTutorial)
+
 [Part 2](PluginTutorial)
 
 ## Plugin tutorial for Muikku, part 3: database-driven widget

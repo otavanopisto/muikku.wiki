@@ -2,6 +2,8 @@
 
 [Part 1](PluginTutorial)
 
+[Part 3](PluginTutorial3)
+
 ## Plugin tutorial for Muikku, part 2: stateful widget, localized widget
 
 This is a step-by step tutorial that describes writing a simple

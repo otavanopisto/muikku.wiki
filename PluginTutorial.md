@@ -2,6 +2,8 @@
 
 [Part 2](PluginTutorial2)
 
+[Part 3](PluginTutorial3)
+
 ## Plugin tutorial for Muikku, part 1: stateless widget
 
 This is a step-by step tutorial that describes writing a simple
