@@ -46,7 +46,7 @@ Configuration file uses following syntax:
 	  <script
 	    run="ONCE"
 	    handler="MySQL"
-	    url="file:///Users/anttileppa/git/muikku/muikku-data/test/002_user_roles_mysql.sql" />
+	    url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/test/002_user_roles_mysql.sql" />
 	  <script
 	    run="ONCE"
 	    handler="MySQL"
@@ -54,41 +54,41 @@ Configuration file uses following syntax:
 	  <script
 	    run="ONCE"
 	    handler="MySQL"
-	    url="file:///Users/anttileppa/git/muikku/muikku-data/school-data-local/001_create_users_mysql.sql" />
+	    url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-local/001_create_users_mysql.sql" />
 	  <script
 	    run="ALWAYS"
 	    handler="HSQLDB"
-	    url="file:///Users/anttileppa/git/muikku/muikku-data/school-data-mock/001_mock_roles_hsqldb.sql">
+	    url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-mock/001_mock_roles_hsqldb.sql">
 	    <parameter name="database">school-data-mock</parameter>
 	  </script>
 	  <script
 	    run="ALWAYS"
 	    handler="HSQLDB"
-	    url="file:///Users/anttileppa/git/muikku/muikku-data/school-data-mock/002_mock_users_hsqldb.sql">
+	    url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-mock/002_mock_users_hsqldb.sql">
 	    <parameter name="database">school-data-mock</parameter>
 	  </script>
 	  <script
 	    run="ALWAYS"
 	    handler="HSQLDB"
-	    url="file:///Users/anttileppa/git/muikku/muikku-data/school-data-mock/003_mock_subjects_courseidentifiers_hsqldb.sql">
+	    url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-mock/003_mock_subjects_courseidentifiers_hsqldb.sql">
 	    <parameter name="database">school-data-mock</parameter>
 	  </script>
 	  <script
 	    run="ALWAYS"
 	    handler="HSQLDB"
-	    url="file:///Users/anttileppa/git/muikku/muikku-data/school-data-mock/004_mock_workspaces_hsqldb.sql">
+	    url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-mock/004_mock_workspaces_hsqldb.sql">
 	    <parameter name="database">school-data-mock</parameter>
 	  </script>
 	  <script
 	    run="ALWAYS"
 	    handler="HSQLDB"
-	    url="file:///Users/anttileppa/git/muikku/muikku-data/school-data-mock/005_mock_workspace_users_hsqldb.sql">
+	    url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-mock/005_mock_workspace_users_hsqldb.sql">
 	    <parameter name="database">school-data-mock</parameter>
 	  </script>
 	  <script
 	    run="ALWAYS"
 	    handler="HSQLDB"
-	    url="file:///Users/anttileppa/git/muikku/muikku-data/school-data-mock/006_mock_gradingscales_hsqldb.sql">
+	    url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-mock/006_mock_gradingscales_hsqldb.sql">
 	    <parameter name="database">school-data-mock</parameter>
 	  </script>
 	</data>
