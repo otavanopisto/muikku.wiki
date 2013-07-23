@@ -37,7 +37,11 @@ Configuration file uses following syntax:
 
 *Note that last script requires hsqldb-plugin to be loaded in order to work*
 
-    <data xmlns="https://raw.github.com/otavanopisto/muikku/master/muikku-core-plugins/schema/1.0/muikku-data.xsd">
+    <?xml version='1.0' encoding='UTF-8'?>
+    <data xmlns="https://raw.github.com/otavanopisto/muikku/master/muikku-core-plugins/schema/1.0/muikku-data.xsd"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="https://raw.github.com/otavanopisto/muikku/master/muikku-core-plugins/schema/1.0/muikku-data.xsd ./muikku-data.xsd">
+    
       <script
         run="ONCE"
         handler="MySQL"
@@ -50,13 +54,38 @@ Configuration file uses following syntax:
         run="ONCE"
         handler="MySQL"
         url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-local/001_create_users_mysql.sql" />
+    
       <script
         run="ALWAYS"
         handler="HSQLDB"
-        url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-mock/001_mock_users_hsqldb.sql">
+        url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-mock/001_mock_roles_hsqldb.sql">
         <parameter name="database">school-data-mock</parameter>
       </script>
+      <script
+        run="ALWAYS"
+        handler="HSQLDB"
+        url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-mock/002_mock_users_hsqldb.sql">
+        <parameter name="database">school-data-mock</parameter>
+      </script>
+      <script
+        run="ALWAYS"
+        handler="HSQLDB"
+        url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-mock/003_mock_workspaces_hsqldb.sql">
+        <parameter name="database">school-data-mock</parameter>
+      </script>
+      <script
+        run="ALWAYS"
+        handler="HSQLDB"
+        url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-mock/004_mock_workspace_users_hsqldb.sql">
+        <parameter name="database">school-data-mock</parameter>
+      </script>
+    
+      <script
+       run="ONCE"
+       handler="MySQL"
+       url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/test/003_workspace_types_mysql.sql" />
     </data>
+
 
 ## Handlers
 
