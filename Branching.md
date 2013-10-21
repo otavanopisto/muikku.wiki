@@ -62,3 +62,10 @@ Feature branches are where the actual development takes place.
 
 Features are defined in feature issues in GitHub issue tracker and the branch name references to the issue id (e.g FTR-123 references into issue https://github.com/otavanopisto/muikku/issues/123)
 
+### Bug -branches (https://github.com/otavanopisto/muikku/tree/BUG-XXX)
+
+#### Branch Overview
+
+Bug branches are where bugs are fixed.
+
+Bugs are defined in issues in GitHub issue tracker and the branch name references to the issue id (e.g BUG-123 references into issue https://github.com/otavanopisto/muikku/issues/123)
