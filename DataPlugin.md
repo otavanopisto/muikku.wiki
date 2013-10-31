@@ -54,6 +54,10 @@ Configuration file uses following syntax:
 	  <script
 	    run="ONCE"
 	    handler="MySQL"
+	    url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/test/004_workspace_settings.sql" />
+	  <script
+	    run="ONCE"
+	    handler="MySQL"
 	    url="https://raw.github.com/otavanopisto/muikku/master/muikku-data/school-data-local/001_create_users_mysql.sql" />
 	  <script
 	    run="ALWAYS"
