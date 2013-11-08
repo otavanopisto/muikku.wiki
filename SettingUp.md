@@ -5,6 +5,9 @@
 First you need to clone muikku repository from github.
 git clone git@github.com:otavanopisto/muikku.git
 
+when using ssh link you need to generate ssh keys.
+https://help.github.com/articles/generating-ssh-keys
+
 Then you need to import the project to eclipse using File → Import → Maven → Existing maven projects. Select muikku folder and when projects are listed select everything except the root.
 
 [[import.png]]
