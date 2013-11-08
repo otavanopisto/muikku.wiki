@@ -18,12 +18,12 @@ Extract and copy the mysql-connector-java-5.1.21-bin.jar file to the newly creat
 ```xml
 <?xmlversion="1.0"encoding="UTF-8"?>
 
-<modulexmlns="urn:jboss:module:1.0"name="com.mysql">
+<module xmlns="urn:jboss:module:1.0" name="com.mysql">
   <resources>
-     <resource-rootpath="mysql-connector-java-5.1.21-bin.jar"/>              
+     <resource-root path="mysql-connector-java-5.1.21-bin.jar"/>              
   </resources>
   <dependencies>
-     <modulename="javax.api"/>
+     <module name="javax.api"/>
   </dependencies>
 </module>
 ```
