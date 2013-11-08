@@ -107,3 +107,4 @@ From there set VM arguments -Xmx2048m and -XX:MaxPermSize=1024m these allow JBOS
 
 You need to include Compass (or other scss builder) in your project. If you want to use compass follow instructions here: [https://github.com/otavanopisto/muikku/wiki/CompassEclipse](https://github.com/otavanopisto/muikku/wiki/CompassEclipse)
 
+Now you should have working instance of muikku. Next thing you could do is to [develop your own plugin!](https://github.com/otavanopisto/muikku/wiki/PluginTutorial)!
