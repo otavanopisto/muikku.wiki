@@ -238,57 +238,19 @@ The plugin is created when the application starts, so it is
 `@ApplicationScoped`. It also has instance variables that could be
 modified, so it is `@Stateful`.
 
-      private static final String FISH_WIDGET_LOCATION = WidgetLocations.ENVIRONMENT_HEADER_LEFT;
-      private static final String FISH_WIDGET_NAME = "fish";
-      private static final int FISH_WIDGET_SIZE = 8;
-
-The `FISH_WIDGET_LOCATION` defines the spot in the UI where the widget
-is to be placed. `WidgetLocations.ENVIRONMENT_HEADER` is a pre-defined
-constant for the page header. `FISH_WIDGET_NAME` is important: it is
-used to find the XHTML file that defines the widget UI.
-
-      @Inject
-      private WidgetController widgetController;
-
-The controller object we use to register the widget.
-
       @Override
       public String getName() {
         return "fish";
       }
 
-The plugin's (as opposed to widget's) name. A single plugin can
+The plugin's name. A single plugin can
 contain multiple widgets, among other things.
 
       @Override
       public void init() {
-        Widget widget = widgetController.findWidget(FISH_WIDGET_NAME);
-        if (widget == null) {
-          widget = widgetController.createWidget(FISH_WIDGET_NAME, FISH_WIDGET_SIZE, WidgetVisibility.EVERYONE);
-        }
-
-A `Widget` object defines blueprints for the widget: you can use it in
-multiple places to get multiple widgets. Use the `visibility`
-parameter to control who can see the widget. In this case, our fishie
-has nothing to hide, so we'll use `WidgetVisibility.EVERYONE`.
-
-        WidgetLocation widgetLocation = widgetController.findWidgetLocation(FISH_WIDGET_LOCATION);
-        if (widgetLocation == null) { // TODO: In a perfect world, there would be no null checks
-          widgetLocation = widgetController.createWidgetLocation(FISH_WIDGET_LOCATION);
-        }
-
-The location object is set up here.
-
-        DefaultWidget defaultWidget = widgetController.findDefaultWidget(widget, widgetLocation);
-        if (defaultWidget == null) {
-          defaultWidget = widgetController.createDefaultWidget(widget, widgetLocation);
-        }
       }
-
-These lines actually place the widget on the page. The `DefaultWidget`
-object represents a widget, placed into a certain *widget space*,
-that's visible in the UI by default. An `UserWidget` would be visible
-only if the user wishes so.
+      
+We don't need to do anything to initialize our plugin.
 
       @Override
       public List<Class<?>> getBeans() {

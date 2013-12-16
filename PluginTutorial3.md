@@ -57,7 +57,6 @@ We also need to update the file references and names:
     public class StatefulFishPluginDescriptor implements PluginDescriptor {
     
       private static final String FISH_WIDGET_LOCATION = WidgetLocations.ENVIRONMENT_HEADER_LEFT;
-      private static final String FISH_WIDGET_NAME = "databasefish";
     
       @Inject
       private WidgetController widgetController;
@@ -380,13 +379,6 @@ The widget needs to be registered. We'll also activate localization, so the plug
                                                          PersistencePluginDescriptor,
                                                          LocalizedPluginDescriptor {
     
-      private static final String FISH_WIDGET_LOCATION = WidgetLocations.ENVIRONMENT_HEADER_LEFT;
-      private static final String FISH_WIDGET_NAME = "databasefish";
-      private static final String FISH_ADMIN_WIDGET_LOCATION = WidgetLocations.PLUGIN_SETTINGS_CONTENT_SIDEBAR_LEFT;
-      private static final String FISH_ADMIN_WIDGET_NAME = "fishadmin";
-      private static final Integer FISH_WIDGET_MINIMUM_SIZE = 8; 
-      private static final Integer FISH_ADMIN_MINIMUM_SIZE = 4; 
-    
       @Inject
       private WidgetController widgetController;
     
@@ -397,37 +389,6 @@ The widget needs to be registered. We'll also activate localization, so the plug
     
       @Override
       public void init() {
-        Widget widget = widgetController.findWidget(FISH_WIDGET_NAME);
-        if (widget == null) {
-          widget = widgetController.createWidget(FISH_WIDGET_NAME, FISH_WIDGET_MINIMUM_SIZE, WidgetVisibility.EVERYONE);
-        }
-    
-        WidgetLocation widgetLocation = widgetController.findWidgetLocation(FISH_WIDGET_LOCATION);
-        if (widgetLocation == null) { // TODO: In a perfect world, there would be no null checks
-          widgetLocation = widgetController.createWidgetLocation(FISH_WIDGET_LOCATION);
-        }
-    
-        DefaultWidget defaultWidget = widgetController.findDefaultWidget(widget, widgetLocation);
-        if (defaultWidget == null) {
-          defaultWidget = widgetController.createDefaultWidget(widget, widgetLocation);
-        }
-        
-        Widget adminWidget = widgetController.findWidget(FISH_ADMIN_WIDGET_NAME);
-        if (adminWidget == null) {
-          adminWidget = widgetController.createWidget(FISH_ADMIN_WIDGET_NAME,
-                                                      FISH_ADMIN_MINIMUM_SIZE,
-                                                      WidgetVisibility.AUTHENTICATED);
-        }
-    
-        WidgetLocation adminWidgetLocation = widgetController.findWidgetLocation(FISH_ADMIN_WIDGET_LOCATION);
-        if (adminWidgetLocation == null) { // TODO: In a perfect world, there would be no null checks
-          adminWidgetLocation = widgetController.createWidgetLocation(FISH_ADMIN_WIDGET_LOCATION);
-        }
-    
-        DefaultWidget adminDefaultWidget = widgetController.findDefaultWidget(adminWidget, adminWidgetLocation);
-        if (adminDefaultWidget == null) {
-          adminDefaultWidget = widgetController.createDefaultWidget(adminWidget, adminWidgetLocation);
-        }
       }
     
       @Override
