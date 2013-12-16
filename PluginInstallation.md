@@ -40,5 +40,6 @@ system properties:
 
 *file: `jboss/standalone/configuration/muikku-plugin-libraries.properties`*
 
+    fi.muikku.hsqldb-plugin=1.0.0-SNAPSHOT
+    fi.muikku.school-data-mock=1.0.0-SNAPSHOT
     fi.muikku.core-plugins=1.0.0-SNAPSHOT
-    fi.muikku.example-plugin-2=1.0.0-SNAPSHOT
