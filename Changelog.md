@@ -59,4 +59,31 @@
 
 **enhancement#976** Indicator for announcements in announcement tool before their "begins" time and after "ends" time
 
+# Milestone 2015/30
+**bug#1173** Discussion, message author missing
+
+**enhancement#1164** Announcement active time should include the end date
+
+**bug#1110** Course picker as anonymous
+
+**bug#1089** Start and end date on announcer
+
+**bug#1036** Error when removing discussion area 
+
+**bug#943** Discussion. Selected area messages in wrong order, shows 4 messages default.
+
+**bug#942** Discussion, after thread removal view is not updating
+
+**bug#922** Evaluation view  - loading students by pages
+
+**bug#914** If verbal evaluation ends image, image won't stay inside container 
+
+**bug#310** Evaluation dialog hides notification queue
+
+**bug#253** Resubmitted assignments need a visual clue in evaluation tool
+
+**bug#240** User groups
+
+**bug#188** Small UI bug fixes (Finnish)
+
 
