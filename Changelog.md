@@ -1,0 +1,32 @@
+# Milestone 2015/29
+
+*bug#1152* "Edit announcement" doesn't set user groups properly
+*bug#1145* Materials layout is broken visually
+*bug#1141* Saving evaluation animation and notification queue
+*bug#1133* DNM material cleaner modified is not working
+*bug#1132* _onEditAnnouncementClick broken
+*enhancement#1130* Announcer Icon
+*enhancement#1124* Course package 24
+*bug#1122* Table cell padding and spacing ignored in help page and front page
+*bug#1121* Correct ordering of announcements in announcer tool and announcements views
+*enhancement#1118* Summary view, assessment request
+*enhancement#1117* Summary view, last logon
+*enhancement#1113* Summaryview in guider
+*enhancement#1112* Send communicator message when evaluating students
+*enhancement#1111* Deus Nex Machina material cleaner
+*enhancement#1109* Workspace students clear "magic" button
+*enhancement#1106* Study programme in evaluation
+*enhancement#1103* Set help workspace's permissions to public
+*enhancement#1100* Course packages 25-26
+*bug#1096* UserGroup unarchive
+*enhancement#1094* Modernize guider
+*enhancement#1093* Define what tools are available in specific workspace
+*bug#1083* Guider shows only partial amount users
+*bug#1075* Duplicate plugin settings in pyramus school data participation type change
+*bug#1066* Guider show profile button
+*enhancement#1029* Link to help workspace
+*enhancement#980* Organizing user groups for visibility
+*enhancement#979* Targeting announcements
+*enhancement#978* Announcement full text in announcements reading view
+*enhancement#977* Announcements list in announcements reading view
+*enhancement#976* Indicator for announcements in announcement tool before their "begins" time and after "ends" time
