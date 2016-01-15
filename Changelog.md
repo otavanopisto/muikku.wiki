@@ -86,4 +86,28 @@
 
 **bug#188** Small UI bug fixes (Finnish)
 
+# Milestone 2016/01
+
+**enhancement#1212** Internal workspace copy wizard
+
+**enhancement#1206** Copying a workspace - views ui
+
+**enhancement#1204** Relative material urls
+
+**enhancement#1202** Cleaner task for organizing HTML material resources
+
+**enhancement#1191** Student flags into guider
+
+**enhancement#997** Technical design for workspace copying
+
+**enhancement#967** No dummy "cover" images in announcements
+
+**enhancement#806** Kurssin kopiointiwizard (käyttöliittymä)
+
+**enhancement#796** Kurssin sisäinen kopiointi
+
+**enhancement#789** Kurssin kopiointi
+
+**bug#191** Wrong times in calendar
+
 
