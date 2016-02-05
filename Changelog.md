@@ -1,3 +1,29 @@
+# Milestone 2016/04
+**bug#1409** Image hyperlinks do not work
+
+**bug#1396** Signing up to a course does not check whether the student is already in that course
+
+**bug#1392** Base64 image data is misinterpreted as a relative path
+
+**enhancement#1388** Change Pyramus course student state to evaluated on evaluation
+
+**bug#1384** Discussion "Go back" does not work
+
+**enhancement#1376** Backup font change
+
+**bug#1364** Login view concurrency
+
+**bug#1361** Safari - Student can't write to diary or send messages
+
+**bug#1315** Set color of evaluation indicator according to grade (passing/non-passing)
+
+**null#1234** Replicate production environment
+
+**enhancement#1228** User account mass migration tool
+
+
+
+
 # Milestone 2015/29
 **bug#1152** "Edit announcement" doesn't set user groups properly
 
