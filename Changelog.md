@@ -1,4 +1,51 @@
 # Milestone 2016/05
+**enhancement#1460** List transfer credits from old study programmes
+
+**bug#1456** Missing null checks in PyramusUpdater
+
+**enhancement#1452** Ending studies does not archive student from workspaces
+
+**bug#1451** Incorrect number of courses in upper secondary school diploma
+
+**bug#1450** Active student
+
+**enhancement#1439** Persist user locale
+
+**enhancement#1437** Study programme in workspace members view
+
+**bug#1430** Removing an evaluated file drops connection
+
+**bug#1426** Editing a copied workspace material won't save changes first time around
+
+**enhancement#1422** Correct colors (green/red) for workspaces in ToR
+
+**bug#1419** Workspace assessment error
+
+**bug#1385** ToR - crashed when a workspace is unpublished
+
+**bug#1379** Course members list button rights
+
+**enhancement#1353** Exercises done indicator in evaluation dialog
+
+**enhancement#1336** Autorefresh on Wildfly's "being updated" page
+
+**enhancement#1317** Order workspaces in ToR alphabetically
+
+**enhancement#1292** Mandrill -> Mailgun
+
+**bug#1272** Material base URLs are not updated when material title changes
+
+**bug#1223** Answering with empty message in workspace discussion
+
+**enhancement#1220** Connection field tasks: long content
+
+**enhancement#1197** When enrolling in a workspace, notify the cost of evaluations
+
+**bug#987** File field is clickable even when assignment has been submitted
+
+**bug#268** CourseStudent update from Pyramus doesn't update studyprogramme changes properly
+
+# Milestone 2016/04
 **bug#1411** Missing evaluation fee locale
 
 **bug#1409** Image hyperlinks do not work
@@ -36,30 +83,6 @@
 **enhancement#1228** User account mass migration tool
 
 **enhancement#1187** Order workspaces by name in coursepicker
-
-
-# Milestone 2016/04
-**bug#1409** Image hyperlinks do not work
-
-**bug#1396** Signing up to a course does not check whether the student is already in that course
-
-**bug#1392** Base64 image data is misinterpreted as a relative path
-
-**enhancement#1388** Change Pyramus course student state to evaluated on evaluation
-
-**bug#1384** Discussion "Go back" does not work
-
-**enhancement#1376** Backup font change
-
-**bug#1364** Login view concurrency
-
-**bug#1361** Safari - Student can't write to diary or send messages
-
-**bug#1315** Set color of evaluation indicator according to grade (passing/non-passing)
-
-**null#1234** Replicate production environment
-
-**enhancement#1228** User account mass migration tool
 
 # Milestone 2016/01
 **enhancement#1212** Internal workspace copy wizard
