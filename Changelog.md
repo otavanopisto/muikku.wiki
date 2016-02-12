@@ -1,3 +1,43 @@
+# Milestone 2016/05
+**bug#1411** Missing evaluation fee locale
+
+**bug#1409** Image hyperlinks do not work
+
+**bug#1406** Coursepicker slow
+
+**bug#1403** Coursepicker odd search results
+
+**bug#1399** Locales when browser language is "other"
+
+**bug#1396** Signing up to a course does not check whether the student is already in that course
+
+**bug#1393** Mail not sent when student enrolls to workspace
+
+**bug#1392** Base64 image data is misinterpreted as a relative path
+
+**enhancement#1388** Change Pyramus course student state to evaluated on evaluation
+
+**enhancement#1387** Major clean up while moving js/css libs to cdn.muikkuverkko.fi
+
+**bug#1384** Discussion "Go back" does not work
+
+**enhancement#1376** Backup font change
+
+**bug#1364** Login view concurrency
+
+**bug#1361** Safari - Student can't write to diary or send messages
+
+**bug#1315** Set color of evaluation indicator according to grade (passing/non-passing)
+
+**enhancement#1268** Icon for coursepicker "fee"
+
+**null#1234** Replicate production environment
+
+**enhancement#1228** User account mass migration tool
+
+**enhancement#1187** Order workspaces by name in coursepicker
+
+
 # Milestone 2016/04
 **bug#1409** Image hyperlinks do not work
 
