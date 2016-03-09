@@ -1,3 +1,88 @@
+# Milestone 2016/08
+
+**enhancement#1623** Workspace discussion and journal should only be shown to active workspace students
+
+**bug#1619** Copying workspaces seems broken
+
+**bug#1604** Guider dates
+
+**bug#1603** Clicking the red arrow under a table (new line) seldom works
+
+**bug#1598** Assignment/workspace evaluation won't refresh properly
+
+**bug#1597** Students gets listed twice in evaluation
+
+**bug#1596** Evaluation's CKeditor's link dialog
+
+**bug#1582** Wrong image aspect ratio for wider-than-screen images in materials reading view
+
+**enhancement#1567** Correct description text in front page
+
+**null#1565** Enable compression on cdn
+
+**null#1564** Change text on frontpage
+
+**enhancement#1557** Warn a student if they're browsing a workspace they haven't enrolled in
+
+**null#1555** Phone number in guider
+
+**enhancement#1533** Responsive ToR
+
+**bug#1524** Communicator messages text formatting
+
+**bug#1523** Internal server error when evaluating workspace
+
+**enhancement#1522** Responsive workspace frontpage
+
+**bug#1499** Communicator - latest reply not on top
+
+**enhancement#1342** Text editor - mathematic symbols
+
+**bug#1101** "Broken records" (again)
+
+
+# Milestone 2016/07
+
+**bug#1552** Misleading error logging when fetching assessment requests
+
+**bug#1551** Responsive login screen device width meta data missing
+
+**bug#1544** Listing assessment requests of a workspace is slow
+
+**bug#1542** Workspace journal emoji support
+
+**enhancement#1531** Set workspace type from Muikku
+
+**enhancement#1530** Non-archived workspaces past their end date
+
+**bug#1527** No index on CommunicatorMessageRecipient.communicatorMessage
+
+**bug#1526** Communicator's message threads order
+
+**enhancement#1519** Workspace archiving
+
+**enhancement#1516** Coursepicker labeling
+
+**bug#1515** REST students list does not return studyStartDate
+
+**enhancement#1473** Responsive coursepicker
+
+**bug#1449** Communicator stuck & fail when sending to a big group of people
+
+**bug#1434** Connect field task not saving correctly
+
+**bug#1432** Workspace discussion - a teacher (manager) can not delete a message area (error)
+
+**bug#1298** too much recursion in /records/ -view
+
+**enhancement#822** Responsive front page
+
+**bug#474** Material editor does not save on IE 11
+
+**bug#472** Reply to communicator message fails if no title applied
+
+
+
 # Milestone 2016/05
 **enhancement#1460** List transfer credits from old study programmes
 
