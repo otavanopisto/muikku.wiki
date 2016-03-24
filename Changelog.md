@@ -1,3 +1,11 @@
+# Milestone 2016/11
+
+**bug#1701** Muikku and Pyramus user synchronization issues
+
+**bug#1694** Latest workspaces functionality is broken
+
+**bug#1675** "You're not signed up into this course" when user is signed up
+
 # Milestone 2016/08
 
 **enhancement#1623** Workspace discussion and journal should only be shown to active workspace students
