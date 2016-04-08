@@ -1,3 +1,25 @@
+# Milestone 2016/12
+
+**bug#1746** Publish/Unpublish locales missing in workspace index
+
+**bug#1732** CacheEvictor EJB removed
+
+**null#1725** Rename fi.muikku to fi.otavanopisto.muikku
+
+**null#1673** Email and postal address in guider
+
+**enhancement#1641** Responsive Discussion
+
+**enhancement#1586** FLASH: research CKEditor Web sound player component editors (max 4h)
+
+**enhancement#1576** Set default material author in workspace management view
+
+**enhancement#1560** Nettilukio application form
+
+**enhancement#1415** Keskustelualue, otsikot ja nimet
+
+**enhancement#1244** Edit workspace metadata in workspace management view
+
 # Milestone 2016/11
 
 **bug#1701** Muikku and Pyramus user synchronization issues
