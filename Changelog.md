@@ -6,6 +6,50 @@
 
 **bug#1675** "You're not signed up into this course" when user is signed up
 
+# Milestone 2016/10
+
+**bug#1690** Frontpage widget - "last courses" - does not seem to work properly
+
+**enhancement#1683** Change custom styles block to div from p
+
+**enhancement#1682** Remove "puhekupla" (callout) custom style
+
+**enhancement#1681** Custom styles needs an top border to highlight them more
+
+**enhancement#1679** Muikku performance troubleshooting
+
+**bug#1677** Workspace's narrow navigation works poorly with touch screens
+
+**bug#1668** Creating a section in materials management crashes
+
+**bug#1655** Workspace materials layout broken in Edge
+
+**bug#1653** Datepicker styles broken in workspace copy wizard
+
+**bug#1650** Workspace materials TOC scrolling few pixels too short
+
+**enhancement#1648** ToR flex adjustments
+
+**bug#1644** Coursepicker evaluation fee styles broken
+
+**bug#1642** Coursepicker dropdown navigations wrong z-index
+
+**bug#1632** Study programme not shown correctly in workspace frontpage
+
+**enhancement#1593** "pitkä sitaatti" style box in material editor
+
+**enhancement#1592** "geneerinen laatikko" style in material editor is too light - not enough emphasis
+
+**enhancement#1590** "tiedosto"-style in material editor
+
+**enhancement#1589** "ohje"-style in material editor
+
+**enhancement#1587** Remove quote button from material editor
+
+**bug#1562** "No files" shown in file field if you add files and submit exercise
+
+**enhancement#1556** Enable compression on web assets
+
 # Milestone 2016/08
 
 **enhancement#1623** Workspace discussion and journal should only be shown to active workspace students
