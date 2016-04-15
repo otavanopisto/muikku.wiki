@@ -1,3 +1,33 @@
+# Milestone 2016/14
+
+**bug#1819** Assessment request not considered in guider course progress
+
+**enhancement#1815** Don't list all students in guider
+
+**enhancement#1812** Show contact info of workspace's teachers in workspace front page
+
+**bug#1808** Assignment's hint text is missing styles in evaluation
+
+**bug#1805** Members only workspace
+
+**bug#1804** autosize needs to be added to every view where material-loader is used
+
+**enhancement#1801** Incorrect default access for new workspaces
+
+**bug#1792** communicator - form validation does not allow posting to usergroups
+
+**enhancement#1749** Workspace materials textfield scaling
+
+**enhancement#1742** Workspace materials textarea scaling
+
+**enhancement#1580** Upload image with wysiwyg "upload image" button or drag'n'drop
+
+**enhancement#1575** Set default license in workspace management view
+
+**enhancement#1497** Show "my own" students/workspaces in guider by default
+
+**enhancement#1428** Coursepicker - student study programme info to the sign up message to teacher
+
 # Milestone 2016/12
 
 **bug#1746** Publish/Unpublish locales missing in workspace index
