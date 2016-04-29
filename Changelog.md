@@ -1,3 +1,47 @@
+# Milestone 2016/16
+
+**bug#1934** CourseUsersTestsIT tests
+
+**bug#1919** Course picker's filters renders poorly
+
+**bug#1915** Enable travis testing again
+
+**bug#1914** Finnish localization for CC-NC license choice should be "Sallitaanko teoksen kaupallinen käyttö?"
+
+**enhancement#1913** Image license, source and author support for workspace's frontpage and helppage
+
+**null#1910** Get pyramus staging online and to latest snapshot
+
+**null#1909** Get Muikku staging back online
+
+**bug#1899** Workspace diary's Show all does not work after selecting student
+
+**bug#1895** Connectfield's text alignment incorrect
+
+**bug#1894** Image license, source and author in wrong order
+
+**enhancement#1889** Disccussion UI updates - groomed 19.4.2016
+
+**enhancement#1887** Visual indicator for evaluation view's different dialogs
+
+**bug#1871** Course picker search loses focus after key press
+
+**bug#1864** Workspace diary deleting diary entries
+
+**bug#1678** Mathematical formulas are not always rendered correctly when reading materials
+
+**bug#1676** "You're not signed up into this course"-message link seems odd
+
+**enhancement#1669** Notification on non-passing grade on an assingment
+
+**enhancement#1616** Radio button lists are always forced as paragraphs
+
+**bug#1607** Correct answers not shown in checkbox fields
+
+**bug#398** Disabled attribute in material's form elements should be changed to read-only in some elements
+
+**enhancement#252** Evalution doesn't allow "draft save"
+
 # Milestone 2016/14
 
 **bug#1819** Assessment request not considered in guider course progress
