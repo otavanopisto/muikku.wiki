@@ -1,3 +1,101 @@
+# Milestone 2016/19
+
+**bug#2039** Explicit role checks (for eg. materials management)
+
+**bug#2029** Environment permissions handling does not work for user groups
+
+**bug#2018** Code cleanup
+
+**bug#1997** Workspace evaluation is not listed in ToR (or under "grades" in pyramus)
+
+**bug#1979** Make "save" button disabled until evaluation dialog is fully loaded
+
+**bug#1967** Target of links inside image description cannot be changed
+
+**enhancement#1923** Show student flags filter in workspace evaluation view
+
+**bug#1660** User with "data transfer prohibition" cannot be seen in guider or in ToR
+
+**bug#937** Discussion - Android 4.4
+
+
+
+# Milestone 2016/18
+
+**bug#2016** Workspace material replies can cause Muikku crashes
+
+**null#1996** Communicator tests after flexing
+
+**bug#1993** Can't view old evaluation or re-evaluate assignment after assignment is withdrawn
+
+**bug#1989** Mathematics not displayed correctly in evaluation view
+
+**bug#1985** pendingCallback is not a function
+
+**null#1984** IE playing not nice with file fields
+
+**enhancement#1977** Fulltext search in evaluation view
+
+**bug#1970** Evaluation's grid view won't activate perfect scrolling properly
+
+**bug#1966** Word definition cannot be edited
+
+**bug#1962** Connection lost when re-submitting an assignment
+
+**enhancement#1948** Communicator flexing
+
+**null#1942** Tests for coursepicker paging
+
+**enhancement#1925** Flag description
+
+**enhancement#1924** Naming flags
+
+**enhancement#1908** Evalution view order
+
+**bug#1782** Evaluation assignment view's vertical scrolling won't activate properly
+
+**null#1671** Sharing flagged users
+
+**enhancement#1584** Show word definition hints in materials
+
+**bug#1383** Discussions message author appears as Undefined Undefined
+
+**enhancement#1332** Discussions - quoting a message
+
+**enhancement#1322** Study programme leader (linjanvetäjä) and administrator should be able to access evaluation view of all workspaces
+
+**enhancement#1248** Study programme leader (linjanvetäjä) must be able to search all students in guider in addition to the ones in their study programme
+
+
+
+# Milestone 2016/17
+
+**bug#1968** Image license, source and author punctuations are displayed incorrectly
+
+**bug#1963** Muikku search functionality does not support multiple words
+
+**enhancement#1960** Current day not default when reassessing workspace
+
+**null#1957** Filefield tests failing due to localization fixes
+
+**null#1945** Deploy Loggly like service
+
+**enhancement#1921** Show number of replies to reply
+
+**enhancement#1916** Primary activity (reply to thread) button is less noticeable than secondary activity (new thread) in discussions
+
+**null#1853** Password reset view username tests
+
+**enhancement#1852** Discussions - continuing subdiscussions
+
+**enhancement#1627** AsciiMath support
+
+**bug#1299** Calendar - unable to browse months in datepicker (?)
+
+**enhancement#1255** Study programme leader (linjanvetäjä) role
+
+
+
 # Milestone 2016/16
 
 **bug#1934** CourseUsersTestsIT tests
