@@ -1,3 +1,39 @@
+# Milestone 2016/20
+
+**bug#2086** Workspace producers shown in guide pages
+
+**enhancement#2084** Remove Communicator permission scope
+
+**bug#2078** Duplicating workspace staff member roles
+
+**null#2076** Unable to copy/paste mathematical formulas between two editors
+
+**enhancement#2075** Teachers should be able to use mathematical formulas when assessing students
+
+**enhancement#2071** Students should be able to answer with mathematical formulas
+
+**bug#2065** Incorrect reply message in communicator
+
+**bug#2061** Search icon accessible when entering profile view
+
+**enhancement#2056** Remove isRole methods from jsf
+
+**enhancement#2051** Decrease font size in tables by default
+
+**enhancement#2050** New material box style
+
+**bug#2038** Student's "dates" information overlaps each other in evaluation view
+
+**bug#2037** Font size varies between different views in workspace
+
+**bug#2034** Float clear missing from workspace materials
+
+**enhancement#1842** UI for filtering discussion messages
+
+**enhancement#1614** Sorter material field
+
+**enhancement#925** Communicator revamp
+
 # Milestone 2016/19
 
 **bug#2039** Explicit role checks (for eg. materials management)
